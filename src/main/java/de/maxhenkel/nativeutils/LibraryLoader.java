@@ -26,6 +26,10 @@ class LibraryLoader {
         return OS_NAME.contains("nux");
     }
 
+    private static boolean isOpenBSD() {
+        return OS_NAME.startsWith("openbsd");
+    }
+
     private static String getPlatform() throws UnknownPlatformException {
         if (isWindows()) {
             return "windows";
@@ -33,6 +37,8 @@ class LibraryLoader {
             return "mac";
         } else if (isLinux()) {
             return "linux";
+        } else if (isOpenBSD()) {
+            return "openbsd";
         } else {
             throw new UnknownPlatformException(String.format("Unknown operating system: %s", OS_NAME));
         }
@@ -63,7 +69,7 @@ class LibraryLoader {
             return "dll";
         } else if (isMac()) {
             return "dylib";
-        } else if (isLinux()) {
+        } else if (isLinux() || isOpenBSD()) {
             return "so";
         } else {
             throw new UnknownPlatformException(String.format("Unknown operating system: %s", OS_NAME));
